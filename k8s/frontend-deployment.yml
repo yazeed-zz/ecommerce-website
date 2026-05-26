@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      containers:
+        - name: frontend
+          image: zezoooo/ecommerce-frontend:latest
+          ports:
+            - containerPort: 3000
+          env:
+            - name: BROWSER
+              value: "none"
+            - name: WDS_SOCKET_PORT
+              value: "0"
